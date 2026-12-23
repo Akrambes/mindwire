@@ -18,7 +18,7 @@ if errorlevel 1 if exist "%LOCALAPPDATA%\Programs\Ollama\ollama app.exe" start "
 REM A running copy keeps its log locked; use the other one so a restart works.
 set "LOG=%CD%\app_stdout.log"
 2>nul (type nul>>"%LOG%") || set "LOG=%CD%\app_stdout.2.log"
-"%PYHOME%\pythonw.exe" voxzero.py %2 > "%LOG%" 2>&1
+"%PYHOME%\pythonw.exe" mindwire.py %2 > "%LOG%" 2>&1
 exit /b %errorlevel%
 
 :console
@@ -29,5 +29,5 @@ if "%~1"=="" goto run
 if /i not "%~1"=="--console" set ARGS=%ARGS% %1
 goto collect
 :run
-"%PYHOME%\python.exe" voxzero.py %ARGS%
+"%PYHOME%\python.exe" mindwire.py %ARGS%
 exit /b %errorlevel%

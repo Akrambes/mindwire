@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.17.0, 2026-12-23
+
+- **New name: Mindwire.** It was called VoxZero until 0.16.0. Settings, words and
+  history stay where they are.
+- New logo and tray icon: a wire that carries your voice in and text out.
+- Fixed: if you moved to another app while your text was being cleaned, the rule of
+  the first app was used. A private app or a terminal could get the text typed in.
+
 ## 0.16.0, 2026-12-23
 
 ### Added

@@ -56,7 +56,7 @@ class SystemTray:
         if not self.available or self.is_running:
             return self.is_running
         try:
-            self.icon = pystray.Icon(name='voxzero', icon=self.icons[self.current_state], title='VoxZero',
+            self.icon = pystray.Icon(name='mindwire', icon=self.icons[self.current_state], title='Mindwire',
                                      menu=self._create_menu())
             self.icon.run_detached()
             self.is_running = True
@@ -87,7 +87,7 @@ class SystemTray:
             return
         try:
             self.icon.icon = self.icons[self.current_state]
-            self.icon.title = f'VoxZero: {STATUS[self.current_state]}'
+            self.icon.title = f'Mindwire: {STATUS[self.current_state]}'
         except Exception as e:
             self.logger.error(f"Failed to update tray icon: {e}")
         self.refresh_menu()
@@ -100,7 +100,7 @@ class SystemTray:
         except Exception as e:
             self.logger.error(f"Failed to refresh tray menu: {e}")
 
-    def notify(self, message: str, title: str = 'VoxZero'):
+    def notify(self, message: str, title: str = 'Mindwire'):
         if not self.is_running:
             return
         try:
@@ -114,7 +114,7 @@ class SystemTray:
         item, separator = pystray.MenuItem, pystray.Menu.SEPARATOR
         paused = self.current_state == 'paused'
         entries = [
-            item('Open VoxZero', self._action(self.open_window), default=True),
+            item('Open Mindwire', self._action(self.open_window), default=True),
             separator,
             self._submenu('Recent', self._recent_items()),
             self._submenu('Rewrite selected text', self._rewrite_items()),
@@ -216,7 +216,7 @@ class SystemTray:
         def work():
             from .bundle_logs import bundle_logs
             stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-            path = Path(self.config_manager.user_settings_path).parent / f'voxzero-report-{stamp}.zip'
+            path = Path(self.config_manager.user_settings_path).parent / f'mindwire-report-{stamp}.zip'
             try:
                 bundle_logs(str(path))
                 open_file(str(path.parent))
@@ -234,7 +234,7 @@ class SystemTray:
             subprocess.Popen(command)
         except OSError as e:
             self.logger.error(f"Restart failed to relaunch: {e}")
-            self.notify("Restart failed. Please start VoxZero again yourself.")
+            self.notify("Restart failed. Please start Mindwire again yourself.")
             return
         self.quit_app()
 

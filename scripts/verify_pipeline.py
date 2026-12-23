@@ -19,7 +19,7 @@ from whisper_key.voice_activity_detection import VadManager
 from whisper_key.whisper_engine import WhisperEngine
 from whisper_key.text_postprocess import postprocess
 
-SCRATCH = os.path.join(os.environ.get('TEMP', '.'), 'voxzero-verify')
+SCRATCH = os.path.join(os.environ.get('TEMP', '.'), 'mindwire-verify')
 os.makedirs(SCRATCH, exist_ok=True)
 
 TEST_CASES = [

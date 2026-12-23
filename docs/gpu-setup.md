@@ -4,7 +4,7 @@ GPU acceleration lets you run bigger Whisper models with faster transcription. O
 
 ## Automatic Setup (Recommended)
 
-On first launch, VoxZero detects your GPU and offers to install the required runtime libraries automatically:
+On first launch, Mindwire detects your GPU and offers to install the required runtime libraries automatically:
 
 ```
 🖥️ System check...
@@ -56,7 +56,7 @@ winget install Nvidia.CUDA --version 12.9
 ```
 Or download from [nvidia.com/cuda-downloads](https://developer.nvidia.com/cuda-downloads)
 
-Then verify with `nvidia-smi`, set `device: cuda` and `compute_type: float16`, and restart VoxZero.
+Then verify with `nvidia-smi`, set `device: cuda` and `compute_type: float16`, and restart Mindwire.
 
 ## AMD — RDNA 2+ (ROCm)
 
@@ -85,7 +85,7 @@ Then install the ROCm CTranslate2 wheel:
 ### Portable exe
 
 1. Build a release exe locally (see the [Whisper Local](https://github.com/drajb/whisper-local) repository)
-2. Run `voxzero.exe`
+2. Run `mindwire.exe`
 3. Set `device: cuda` and `compute_type: float16`
 
 ### pip
@@ -95,16 +95,16 @@ Then install the ROCm CTranslate2 wheel:
    pip install ctranslate2-4.7.1-cp313-cp313-win_amd64.whl --force-reinstall --no-deps
    ```
 2. Set `device: cuda` and `compute_type: float16`
-3. Restart VoxZero
+3. Restart Mindwire
 
 ### pipx
 
 1. Install the ROCm CTranslate2 wheel into the pipx venv from [ctranslate2-rocm-wheels](https://github.com/PinW/ctranslate2-rocm-wheels/releases/tag/v4.7.1-rocm72):
    ```
-   pipx runpip voxzero install ctranslate2-4.7.1-cp313-cp313-win_amd64.whl --force-reinstall --no-deps
+   pipx runpip mindwire install ctranslate2-4.7.1-cp313-cp313-win_amd64.whl --force-reinstall --no-deps
    ```
 2. Set `device: cuda` and `compute_type: float16`
-3. Restart VoxZero
+3. Restart Mindwire
 
 ## AMD — RDNA 1 (ROCm 6.2)
 
@@ -114,9 +114,9 @@ Then install the ROCm CTranslate2 wheel:
 
 1. Follow the instructions at **[ctranslate2-rocm-rdna1](https://github.com/PinW/ctranslate2-rocm-rdna1)** to install the custom wheel and prerequisites
    - For pip: `pip install <wheel> --force-reinstall --no-deps`
-   - For pipx: `pipx runpip voxzero install <wheel> --force-reinstall --no-deps`
+   - For pipx: `pipx runpip mindwire install <wheel> --force-reinstall --no-deps`
 2. Set `device: cuda` and `compute_type: float16`
-3. Restart VoxZero
+3. Restart Mindwire
 
 ## CPU (no setup needed)
 

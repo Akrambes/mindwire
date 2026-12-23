@@ -1,30 +1,34 @@
 # brand.py
-# Draws the VoxZero mark: a zero with a voice inside it. Used for the tray icon,
-# which changes with the app's state and follows the user's accent colour. The
-# app window uses the same shape as control_center/web/icon.svg.
+# Draws the Mindwire mark: a wire that bends into an M, one colour going in and
+# another coming out. Used for the tray icon, which changes with the app's state
+# and follows the user's accent colour. The app window uses the same shape as
+# control_center/web/icon.svg.
 
 from PIL import Image, ImageDraw
 
 from .theme import CUT, INK, TEXT
 
-# On a 64 by 64 grid, the same numbers as in icon.svg.
-RING = (16, 9, 48, 55)
-RING_WIDTH = 5
-BARS = [(25.5, 9), (32, 21), (38.5, 13)]     # centre x, height
-BAR_WIDTH = 3.8
+# On a 64 by 64 grid, the same numbers as in icon.svg. Both halves meet in the
+# middle of the M.
+WIRE_IN = [(8, 45), (15, 45), (22, 19), (32, 41)]
+WIRE_OUT = [(32, 41), (42, 19), (49, 45), (56, 45)]
+WIRE_WIDTH = 6
 
 GREY = '#7f8782'
 
 
-def draw_mark(size: int, background: str, ring: str, bars: str) -> Image.Image:
+def draw_mark(size: int, background: str, wire_in: str, wire_out: str) -> Image.Image:
     unit = size * 4 / 64
     image = Image.new('RGBA', (size * 4, size * 4), (0, 0, 0, 0))
     draw = ImageDraw.Draw(image)
     draw.rounded_rectangle([0, 0, 64 * unit - 1, 64 * unit - 1], radius=15 * unit, fill=background)
-    draw.rounded_rectangle([v * unit for v in RING], radius=16 * unit, outline=ring, width=round(RING_WIDTH * unit))
-    for x, height in BARS:
-        box = [x - BAR_WIDTH / 2, 32 - height / 2, x + BAR_WIDTH / 2, 32 + height / 2]
-        draw.rounded_rectangle([v * unit for v in box], radius=BAR_WIDTH / 2 * unit, fill=bars)
+    for points, colour in ((WIRE_IN, wire_in), (WIRE_OUT, wire_out)):
+        scaled = [(x * unit, y * unit) for x, y in points]
+        draw.line(scaled, fill=colour, width=round(WIRE_WIDTH * unit))
+        # Pillow has no round line ends or corners, so each point gets a dot.
+        radius = WIRE_WIDTH / 2 * unit
+        for x, y in scaled:
+            draw.ellipse([x - radius, y - radius, x + radius, y + radius], fill=colour)
     return image.resize((size, size), Image.LANCZOS)
 
 

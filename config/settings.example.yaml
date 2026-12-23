@@ -1,4 +1,4 @@
-# VoxZero: starting settings.
+# Mindwire: starting settings.
 # install.cmd copies this file to %APPDATA%\whisperkey\user_settings.yaml.
 # Change your copy there, then restart the app (tray icon > Restart).
 # Every available option: src/whisper_key/config.defaults.yaml

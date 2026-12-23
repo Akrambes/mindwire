@@ -1,4 +1,4 @@
-# VoxZero — Per-app rules
+# Mindwire — Per-app rules
 #
 # When a transcription is about to be delivered, the foreground window is
 # inspected. If its exe name OR window title contains any "match" string,

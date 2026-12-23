@@ -61,10 +61,10 @@ def guard_against_multiple_instances(app_name: str = "WhisperKeyLocal"):
         if handle is None:
             existing_pid = _read_existing_pid(app_name)
             if existing_pid:
-                print(f"\nVoxZero already running (PID {existing_pid}); replacing it...")
+                print(f"\nMindwire already running (PID {existing_pid}); replacing it...")
                 _terminate(existing_pid)
             else:
-                print("\nVoxZero lock held by unknown process; waiting...")
+                print("\nMindwire lock held by unknown process; waiting...")
 
             handle = _wait_for_lock(app_name)
             if handle is None:
@@ -91,6 +91,6 @@ def cleanup_pid_file(app_name: str = "WhisperKeyLocal"):
 
 
 def _fail_takeover():
-    print("\nCould not acquire lock — an unresponsive VoxZero process may be running.")
-    print("End the existing python / voxzero process manually and try again.\n")
+    print("\nCould not acquire lock — an unresponsive Mindwire process may be running.")
+    print("End the existing python / mindwire process manually and try again.\n")
     sys.exit(1)

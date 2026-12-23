@@ -17,7 +17,7 @@ async function call(method, name, data = {}) {
   const query = method === 'GET' && Object.keys(data).length ? '?' + new URLSearchParams(data) : '';
   const answer = await fetch(`/api/${name}${query}`, {
     method,
-    headers: { 'X-VoxZero-Key': key },
+    headers: { 'X-Mindwire-Key': key },
     body: method === 'POST' ? JSON.stringify(data) : undefined,
   });
   const result = await answer.json();
@@ -43,7 +43,7 @@ async function attempt(action, done) {
     if (done) toast(done);
     return result;
   } catch (error) {
-    toast(error instanceof TypeError ? 'VoxZero is not answering. Is it still running?' : error.message, true);
+    toast(error instanceof TypeError ? 'Mindwire is not answering. Is it still running?' : error.message, true);
     return null;
   }
 }
@@ -217,7 +217,7 @@ function heroText() {
     idle: start, recording: [listening], processing: ['Turning speech into clean text.'],
     model_loading: ['The speech model is loading. This can take a minute.'],
     paused: ['Shortcuts are off, so other programs can use the same keys.'],
-    closed: ['Start VoxZero to dictate. You can still change settings here.'],
+    closed: ['Start Mindwire to dictate. You can still change settings here.'],
   }[status.activity];
 }
 
@@ -425,7 +425,7 @@ async function wordsPage() {
 
   drawNames();
   rows.append(...fixes.map(fixRow));
-  return sheet('Words', 'Teach VoxZero the names it gets wrong.',
+  return sheet('Words', 'Teach Mindwire the names it gets wrong.',
     section('Names to listen for', h('p', { class: 'dim' }, 'The speech model gets this list before every dictation. Keep it to words it really misses.'),
       chips, h('form', { class: 'row', onsubmit: addName }, nameInput, h('button', { class: 'btn main' }, 'Add'))),
     section('Always replace', h('p', { class: 'dim' }, 'For a word that still comes out wrong. Whole words only, capital letters do not matter.'),
@@ -752,7 +752,7 @@ async function settingsPage() {
       setting('Start over', 'Puts all settings back. Your names, replacements and history stay.', sureButton('Reset settings', 'Click again to reset', async () => {
         if (await attempt(() => post('settings/reset'), 'Settings are back to the start')) { await refreshStatus(); show('settings'); }
       }))),
-    h('p', { class: 'dim' }, `VoxZero ${status?.version || ''}`));
+    h('p', { class: 'dim' }, `Mindwire ${status?.version || ''}`));
 }
 
 // ── navigation ──
@@ -779,7 +779,7 @@ async function show(id) {
     main.replaceChildren(content);
     scrollTo(0, 0);
   } catch (error) {
-    if (page === id) main.replaceChildren(sheet(PAGES[id].name, null, h('p', { class: 'empty' }, error instanceof TypeError ? 'VoxZero is not answering. Start it again, then open this window from its icon.' : error.message)));
+    if (page === id) main.replaceChildren(sheet(PAGES[id].name, null, h('p', { class: 'empty' }, error instanceof TypeError ? 'Mindwire is not answering. Start it again, then open this window from its icon.' : error.message)));
   }
 }
 

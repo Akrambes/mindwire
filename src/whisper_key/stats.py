@@ -156,7 +156,7 @@ def export_transcripts(dest: str) -> int:
                                      _seconds(e), _chars(e)])
         elif fmt == '.md':
             with open(dest_path, 'w', encoding='utf-8') as f:
-                f.write(f"# VoxZero — Transcription Log\n\n")
+                f.write(f"# Mindwire — Transcription Log\n\n")
                 f.write(f"| Time | App | Seconds | Chars |\n|---|---|---|---|\n")
                 for e in entries:
                     f.write(f"| {e.get('ts','')} | {e.get('app','')} | {_seconds(e):.1f} | {_chars(e)} |\n")
@@ -220,7 +220,7 @@ def show_stats() -> int:
             active_days.add(ts[:10])
     streak, longest_streak = _compute_streaks(active_days, today)
 
-    print(f"\n{BOLD}VoxZero — Insights{RESET}\n{'=' * 26}\n")
+    print(f"\n{BOLD}Mindwire — Insights{RESET}\n{'=' * 26}\n")
     print(f"{BOLD}Lifetime{RESET}")
     print(f"  {GREEN}{BOLD}{total:>7,}{RESET}  transcriptions")
     print(f"  {GREEN}{BOLD}{total_chars:>7,}{RESET}  characters delivered")

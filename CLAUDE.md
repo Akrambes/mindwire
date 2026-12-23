@@ -1,4 +1,4 @@
-VoxZero: local speech-to-text with global hotkeys, based on https://github.com/drajb/whisper-local
+Mindwire: local speech-to-text with global hotkeys, based on https://github.com/drajb/whisper-local
 
 @docs/project-index.md
 @docs/platform-abstraction.md

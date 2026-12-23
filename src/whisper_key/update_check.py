@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 
 # Public unauthenticated endpoint; 60 req/hour rate limit per IP is plenty
 # for a once-a-day per-user check.
-_API_URL = 'https://api.github.com/repos/Akrambes/voxzero/releases/latest'
+_API_URL = 'https://api.github.com/repos/Akrambes/mindwire/releases/latest'
 
 # We rate-limit ourselves to one check per calendar day by writing the date here.
 _LAST_CHECK_FILE = 'last_update_check.txt'
@@ -54,14 +54,14 @@ def _check_in_background(notify_callback):
         current = get_version()
         req = urllib.request.Request(
             _API_URL,
-            headers={'User-Agent': f'voxzero/{current}'},
+            headers={'User-Agent': f'mindwire/{current}'},
         )
         with urllib.request.urlopen(req, timeout=8) as resp:
             data = json.loads(resp.read())
         latest_tag = data.get('tag_name', '').lstrip('v')
         if latest_tag and _is_newer(latest_tag, current):
             notify_callback(
-                f"Update available: v{latest_tag} — see github.com/Akrambes/voxzero"
+                f"Update available: v{latest_tag} — see github.com/Akrambes/mindwire"
             )
         try:
             last_file.write_text(today, encoding='utf-8')

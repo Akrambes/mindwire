@@ -1,20 +1,20 @@
-![VoxZero: private voice AI that types what you meant](docs/hero.svg)
+![Mindwire: private voice AI that types what you meant](docs/hero.svg)
 
 # Voice AI, minus the subscription
 
 Today even the simplest tools come with a monthly bill. Want to talk instead of type? Pay every month, and send your voice to someone else's server.
 
-I didn't want either, so I built **VoxZero**. It puts two AI models on your own computer: one turns speech into text, the other understands when you change your mind. Press a key, talk the way you really talk, and clean text appears at your cursor.
+I didn't want either, so I built **Mindwire**: a straight wire from your head to the screen. It puts two AI models on your own computer: one turns speech into text, the other understands when you change your mind. Press a key, talk the way you really talk, and clean text appears at your cursor.
 
 **Zero cloud. Zero subscription. Zero cost.**
 
-[![Tests](https://github.com/Akrambes/voxzero/actions/workflows/test.yml/badge.svg)](https://github.com/Akrambes/voxzero/actions/workflows/test.yml)
+[![Tests](https://github.com/Akrambes/mindwire/actions/workflows/test.yml/badge.svg)](https://github.com/Akrambes/mindwire/actions/workflows/test.yml)
 [![License: MIT](https://img.shields.io/badge/license-MIT-c6ff3d.svg)](LICENSE)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-c6ff3d.svg)
 
 **[Get it running](#get-it-running)** · [How it thinks](#how-it-thinks) · [Rewrite with AI](#rewrite-with-ai) · [Make it yours](#make-it-yours)
 
-![The VoxZero window: the last dictation with the removed words struck through, a week of numbers, and every cleaning step explained](docs/window-home.png)
+![The Mindwire window: the last dictation with the removed words struck through, a week of numbers, and every cleaning step explained](docs/window-home.png)
 
 ## What it can do
 
@@ -33,7 +33,7 @@ One sentence, five steps, about half a second:
 
 ![Five steps on your computer: listen, transcribe with Whisper, clean with rules, reason with a local LLM, verify. Then the text appears at your cursor.](docs/pipeline.svg)
 
-**The LLM suggests. The code decides.** Small language models like to "improve" your text, and on my own dictations one quietly dropped real words. So VoxZero never trusts the model blindly:
+**The LLM suggests. The code decides.** Small language models like to "improve" your text, and on my own dictations one quietly dropped real words. So Mindwire never trusts the model blindly:
 
 - It calls the LLM only when it hears you correct yourself.
 - It shows the LLM only the words around the correction.
@@ -120,23 +120,23 @@ Everything is in one window, and changes count right away:
 
 Prefer files? Everything is also in `%APPDATA%\whisperkey`, and every option is explained in [`config.defaults.yaml`](src/whisper_key/config.defaults.yaml).
 
-**For developers:** `.\start.cmd --serve` turns VoxZero into a local speech-to-text API that works with tools made for the OpenAI one.
+**For developers:** `.\start.cmd --serve` turns Mindwire into a local speech-to-text API that works with tools made for the OpenAI one.
 
 ## Privacy
 
-The installer downloads the program and the models. After that, VoxZero starts in offline mode and nothing you say leaves your computer. Your last 2,000 dictations are kept in a local file so you can search them. You can delete one, delete all, or turn the history off.
+The installer downloads the program and the models. After that, Mindwire starts in offline mode and nothing you say leaves your computer. Your last 2,000 dictations are kept in a local file so you can search them. You can delete one, delete all, or turn the history off.
 
-The window is a page that VoxZero shows only to your own computer. It opens with a secret key that changes at every start, so websites and other programs cannot read it.
+The window is a page that Mindwire shows only to your own computer. It opens with a secret key that changes at every start, so websites and other programs cannot read it.
 
 ## Good to know
 
 - I use it every day on Windows 11 with an NVIDIA card. The Mac code is still here, but I have not tested it, and the installer is for Windows only.
-- Self-correction needs a clear cue such as "sorry", "no" or "I mean". When VoxZero is unsure, your words stay as you said them.
+- Self-correction needs a clear cue such as "sorry", "no" or "I mean". When Mindwire is unsure, your words stay as you said them.
 - Something not working? Run `.\start.cmd --doctor`, then see [troubleshooting](docs/troubleshooting.md).
 
 ## Built on open source
 
-VoxZero started from [Whisper Local](https://github.com/drajb/whisper-local), an open-source dictation app under the MIT license, and a large part of the engine still comes from there. Its authors are named in the [license](LICENSE).
+Mindwire started from [Whisper Local](https://github.com/drajb/whisper-local), an open-source dictation app under the MIT license, and a large part of the engine still comes from there. Its authors are named in the [license](LICENSE).
 
 It runs on [OpenAI Whisper](https://github.com/openai/whisper) with [faster-whisper](https://github.com/SYSTRAN/faster-whisper), [Ollama](https://ollama.com) with [Llama 3.2](https://ollama.com/library/llama3.2), and [TEN VAD](https://github.com/TEN-framework/ten-vad). See the [changelog](CHANGELOG.md) for what is new.
 

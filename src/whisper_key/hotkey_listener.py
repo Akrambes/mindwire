@@ -195,7 +195,7 @@ class HotkeyListener:
         self.is_paused = not self.is_paused
         if self.is_paused:
             self.logger.info("Hotkeys paused")
-            print("\n⏸  VoxZero hotkeys PAUSED. Press again to resume.")
+            print("\n⏸  Mindwire hotkeys PAUSED. Press again to resume.")
             self.state_manager.set_paused(True)
             try:
                 hotkeys.stop()
@@ -208,7 +208,7 @@ class HotkeyListener:
                 self.logger.error(f"Failed to reduce to pause-only: {e}")
         else:
             self.logger.info("Hotkeys resumed")
-            print("\n▶  VoxZero hotkeys RESUMED.")
+            print("\n▶  Mindwire hotkeys RESUMED.")
             self.state_manager.set_paused(False)
             try:
                 hotkeys.stop()

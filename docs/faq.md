@@ -46,7 +46,7 @@ Yes! `.\start.cmd --serve` starts a **local OpenAI-compatible HTTP server** on `
 ## App behaviour
 
 ### Why does the tray icon disappear on Windows?
-Windows 10/11 hides tray icons by default. Click the `^` arrow on the right of the taskbar and **drag** the VoxZero icon out into the visible tray area to pin it.
+Windows 10/11 hides tray icons by default. Click the `^` arrow on the right of the taskbar and **drag** the Mindwire icon out into the visible tray area to pin it.
 
 ### How do I start it when I log in?
 Turn on **Start with Windows** at the bottom of **Settings**.
@@ -99,9 +99,9 @@ Yes. In **Settings**, click a shortcut and press the new keys. It works right aw
 Mostly yes — hotkeys are registered globally. Some fullscreen-exclusive games (especially anti-cheat-protected) might suppress all global hotkeys. Switch to windowed fullscreen if you hit this.
 
 ### Can I dictate to multiple apps at once?
-VoxZero always delivers to the **foreground** app at the moment delivery starts. If you switch windows mid-recording, the text goes wherever you ended up.
+Mindwire always delivers to the **foreground** app at the moment delivery starts. If you switch windows mid-recording, the text goes wherever you ended up.
 
 ## Support
 
 ### I found a problem or have an idea
-Open an [issue](https://github.com/Akrambes/voxzero/issues). For problems, include the output of `.\start.cmd --doctor`.
+Open an [issue](https://github.com/Akrambes/mindwire/issues). For problems, include the output of `.\start.cmd --doctor`.

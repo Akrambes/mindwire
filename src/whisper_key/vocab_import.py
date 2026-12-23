@@ -76,7 +76,7 @@ def import_vocab(source: str, top_n: int = 50, write: bool = True) -> int:
         return 0
 
     _merge_hotwords(picks)
-    print(f"\nMerged {len(picks)} hotwords into user_settings.yaml. Restart voxzero to apply.")
+    print(f"\nMerged {len(picks)} hotwords into user_settings.yaml. Restart mindwire to apply.")
     return 0
 
 

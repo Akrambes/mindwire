@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 # main.py
-# Entry point invoked by the `voxzero` command (see
+# Entry point invoked by the `mindwire` command (see
 # pyproject.toml [project.scripts]). Responsible for:
 #   1. CLI argument parsing — every --flag dispatches to a module
 #   2. Logging + crash handler setup
@@ -90,7 +90,7 @@ def _send_quit_to_running_instance() -> int:
     from pathlib import Path
     pid_file = Path(get_user_app_data_path()) / "WhisperKeyLocal.pid"
     if not pid_file.exists():
-        print("No running VoxZero instance found.")
+        print("No running Mindwire instance found.")
         return 0
     try:
         pid = int(pid_file.read_text().strip())
@@ -119,7 +119,7 @@ def _write_crash_report(exc_type, exc_value, exc_traceback):
         stamp = datetime.datetime.now().strftime("%Y%m%d-%H%M%S")
         crash_path = os.path.join(crash_dir, f"crash-{stamp}.txt")
         with open(crash_path, 'w', encoding='utf-8') as f:
-            f.write(f"VoxZero crash report\nTime: {datetime.datetime.now().isoformat()}\n")
+            f.write(f"Mindwire crash report\nTime: {datetime.datetime.now().isoformat()}\n")
             f.write(f"Version: {get_version()}\nPython: {sys.version}\n\n")
             f.write("Traceback:\n")
             traceback.print_exception(exc_type, exc_value, exc_traceback, file=f)
@@ -345,7 +345,7 @@ def main():
     parser.add_argument('--window', action='store_true', help='Open the app window')
     parser.add_argument('--settings', action='store_true', help='Open the app window on the settings page')
     parser.add_argument('--history', action='store_true', help='Open the app window on the history page')
-    parser.add_argument('--enable-autostart', action='store_true', help='Launch VoxZero automatically at login')
+    parser.add_argument('--enable-autostart', action='store_true', help='Launch Mindwire automatically at login')
     parser.add_argument('--disable-autostart', action='store_true', help='Stop launching at login')
     parser.add_argument('--selftest', action='store_true', help='Run automated self-test (mic, model, transcription, clipboard)')
     parser.add_argument('--bundle-logs', metavar='PATH', nargs='?', const='', help='Create a redacted diagnostic zip for bug reports')
@@ -355,7 +355,7 @@ def main():
     args = parser.parse_args()
 
     if args.version:
-        print(f"VoxZero {get_version()}")
+        print(f"Mindwire {get_version()}")
         sys.exit(0)
 
     if args.doctor:
@@ -409,7 +409,7 @@ def main():
     if args.enable_autostart:
         from . import autostart
         if autostart.enable():
-            print("✓ VoxZero will now start automatically when you log in.")
+            print("✓ Mindwire will now start automatically when you log in.")
             sys.exit(0)
         print("✗ Could not enable autostart on this platform. See docs/distribution.md.")
         sys.exit(1)
@@ -417,7 +417,7 @@ def main():
     if args.disable_autostart:
         from . import autostart
         autostart.disable()
-        print("✓ VoxZero will no longer start automatically at login.")
+        print("✓ Mindwire will no longer start automatically at login.")
         sys.exit(0)
 
     if args.selftest:
@@ -433,7 +433,7 @@ def main():
         sys.exit(run_server(args.serve_host, args.serve_port))
 
     console.setup()
-    sys.stdout.write("\033]0;VoxZero\007")
+    sys.stdout.write("\033]0;Mindwire\007")
     sys.stdout.flush()
     app.setup()
 
@@ -441,7 +441,7 @@ def main():
     mutex_handle = guard_against_multiple_instances(instance_name)
 
     mode_label = " [TEST]" if args.test else ""
-    print(f"Starting VoxZero [{get_version()}]{mode_label}...")
+    print(f"Starting Mindwire [{get_version()}]{mode_label}...")
     
     shutdown_event = threading.Event()
     setup_signal_handlers(shutdown_event)
@@ -521,7 +521,7 @@ def main():
                     return
                 clipboard_manager.update_auto_paste(False)
 
-        print("🚀 VoxZero ready!")
+        print("🚀 Mindwire ready!")
         config_manager.print_startup_hotkey_instructions()
         print("   [CTRL+C] to quit", flush=True)
 

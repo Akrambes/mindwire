@@ -16,7 +16,7 @@ logger = logging.getLogger(__name__)
 # a single summary so the user sees everything at once instead of having
 # to re-run after each fix.
 def run_selftest() -> int:
-    print("\n🔬 VoxZero — self-test\n" + "─" * 50)
+    print("\n🔬 Mindwire — self-test\n" + "─" * 50)
     failures = []
 
     print("\n[1/4] Audio capture")
@@ -106,7 +106,7 @@ def _test_model_loadable():
                 import pywhispercpp  # noqa: F401
             except ImportError:
                 return False, ("whisper_cpp backend selected but pywhispercpp not installed",
-                               "pip install 'voxzero[whispercpp]'")
+                               "pip install 'mindwire[whispercpp]'")
 
         registry = ModelRegistry(
             whisper_models_config=whisper_cfg.get('models', {}),
@@ -184,7 +184,7 @@ def _test_clipboard():
         return False, ("pyperclip not installed", "Run install.cmd again")
     try:
         prev = pyperclip.paste()
-        marker = f"__voxzero-selftest-{int(time.time())}"
+        marker = f"__mindwire-selftest-{int(time.time())}"
         pyperclip.copy(marker)
         time.sleep(0.05)
         got = pyperclip.paste()

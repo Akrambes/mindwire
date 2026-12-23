@@ -37,7 +37,7 @@ def export_settings(dest: str) -> int:
 
     manifest = target / "manifest.txt"
     manifest.write_text(
-        f"VoxZero settings export\nCreated: {datetime.datetime.now().isoformat()}\nFiles: {', '.join(copied)}\n",
+        f"Mindwire settings export\nCreated: {datetime.datetime.now().isoformat()}\nFiles: {', '.join(copied)}\n",
         encoding="utf-8",
     )
 

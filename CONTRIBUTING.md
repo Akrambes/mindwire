@@ -11,8 +11,8 @@ Ideas, bug reports and fixes are welcome. This is a personal project, so replies
 ## Work on the code
 
 ```
-git clone https://github.com/Akrambes/voxzero.git
-cd voxzero
+git clone https://github.com/Akrambes/mindwire.git
+cd mindwire
 install.cmd
 scripts\python.cmd -m unittest tests.test_smoke tests.test_control_center
 ```

@@ -1,5 +1,5 @@
 # local_server.py
-# Local OpenAI-compatible Whisper API server. Started by `voxzero --serve`.
+# Local OpenAI-compatible Whisper API server. Started by `mindwire --serve`.
 # Implements the minimal subset of the OpenAI audio API that real-world tools
 # (Cursor, Open WebUI, n8n, the openai Python SDK) actually call:
 #
@@ -36,7 +36,7 @@ MAX_UPLOAD_BYTES = 500 * 1024 * 1024
 # fast subsequent transcriptions), then enters the http.server forever loop.
 # Returns 1 on init/bind failure, 0 on graceful Ctrl+C shutdown.
 def run_server(host: str = DEFAULT_HOST, port: int = DEFAULT_PORT) -> int:
-    print("\n🌐 VoxZero — local OpenAI-compatible API server")
+    print("\n🌐 Mindwire — local OpenAI-compatible API server")
     print("─" * 60)
 
     try:
@@ -140,7 +140,7 @@ def _make_handler(engine):
             elif self.path.startswith('/v1/models'):
                 self._json(200, {
                     'object': 'list',
-                    'data': [{'id': 'whisper-1', 'object': 'model', 'owned_by': 'voxzero'}],
+                    'data': [{'id': 'whisper-1', 'object': 'model', 'owned_by': 'mindwire'}],
                 })
             else:
                 self._json(404, {'error': {'message': 'Not found', 'type': 'not_found'}})

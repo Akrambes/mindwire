@@ -272,7 +272,7 @@ class VoiceCommandManager:
                 result = ctypes.windll.user32.MessageBoxW(
                     0,
                     f"Voice command '{trigger}' would run:\n\n{run_str}\n\nProceed?",
-                    "VoxZero — Confirm command",
+                    "Mindwire — Confirm command",
                     MB_YESNO | MB_ICONWARNING | MB_DEFBUTTON2,
                 )
                 return result == IDYES

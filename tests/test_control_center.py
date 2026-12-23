@@ -153,7 +153,7 @@ class ControlCenterTests(unittest.TestCase):
     def _request(self, name, data=None, key=None, host=None):
         request = urllib.request.Request(f'http://127.0.0.1:{self.server.port}/{name}',
                                          data=json.dumps(data).encode() if data is not None else None)
-        request.add_header('X-VoxZero-Key', self.server.key if key is None else key)
+        request.add_header('X-Mindwire-Key', self.server.key if key is None else key)
         if host:
             request.add_header('Host', host)
         try:

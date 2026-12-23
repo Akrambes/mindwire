@@ -63,7 +63,7 @@ def _set_icon():
 
 
 def _configure_console():
-    kernel32.SetConsoleTitleW("VoxZero")
+    kernel32.SetConsoleTitleW("Mindwire")
     _set_icon()
 
     handle = kernel32.GetStdHandle(STD_OUTPUT_HANDLE)

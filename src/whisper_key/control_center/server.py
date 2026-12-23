@@ -24,7 +24,7 @@ FILES = {
     '/app.js': ('app.js', 'text/javascript; charset=utf-8'),
     '/icon.svg': ('icon.svg', 'image/svg+xml'),
 }
-KEY_HEADER = 'X-VoxZero-Key'
+KEY_HEADER = 'X-Mindwire-Key'
 MAX_BODY = 1_000_000
 
 
@@ -102,7 +102,7 @@ class ControlCenterServer:
                 key = self.headers.get(KEY_HEADER) or ''
                 if not self._is_local_host() or not hmac.compare_digest(key.encode(), server.key.encode()):
                     self.close_connection = True
-                    self._send_json(403, {'error': 'Open this window from the VoxZero icon.'})
+                    self._send_json(403, {'error': 'Open this window from the Mindwire icon.'})
                     return
                 server.last_request = time.monotonic()
                 try:

@@ -3,8 +3,8 @@ requires = ["setuptools>=61.0", "wheel"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "voxzero"
-version = "0.16.0"
+name = "mindwire"
+version = "0.17.0"
 description = "Private voice AI for Windows: Whisper and a local LLM turn messy speech into clean text. Zero cloud, zero subscription. Based on Whisper Local."
 readme = "README.md"
 license = "MIT"
@@ -70,11 +70,11 @@ whispercpp = ["pywhispercpp>=1.2"]
 noise = ["noisereduce>=3.0.0"]
 
 [project.scripts]
-voxzero = "whisper_key.main:main"
+mindwire = "whisper_key.main:main"
 
 [project.urls]
-Homepage = "https://github.com/Akrambes/voxzero"
-Issues = "https://github.com/Akrambes/voxzero/issues"
+Homepage = "https://github.com/Akrambes/mindwire"
+Issues = "https://github.com/Akrambes/mindwire/issues"
 "Based on" = "https://github.com/drajb/whisper-local"
 
 [tool.setuptools.packages.find]

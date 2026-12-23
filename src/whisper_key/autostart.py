@@ -1,5 +1,5 @@
 # autostart.py
-# Enable/disable launching VoxZero automatically at login. Opt-in: nothing
+# Enable/disable launching Mindwire automatically at login. Opt-in: nothing
 # here runs unless the user turns on "Start with Windows" in the app window or
 # passes --enable-autostart.
 #
@@ -17,8 +17,8 @@ from pathlib import Path
 logger = logging.getLogger(__name__)
 
 _WIN_RUN_KEY = r"Software\Microsoft\Windows\CurrentVersion\Run"
-_WIN_VALUE_NAME = "VoxZero"
-_MAC_LABEL = "io.github.akrambes.voxzero"
+_WIN_VALUE_NAME = "Mindwire"
+_MAC_LABEL = "io.github.akrambes.mindwire"
 _HIDDEN_LAUNCHER = Path(__file__).resolve().parents[2] / "scripts" / "launch_hidden.vbs"
 
 
@@ -26,13 +26,13 @@ def is_supported() -> bool:
     return sys.platform in ("win32", "darwin")
 
 
-# Build the command VoxZero should be relaunched with at login. We prefer a
+# Build the command Mindwire should be relaunched with at login. We prefer a
 # windowless launch so the user doesn't get a console window every boot.
 def _launch_command() -> list:
     exe = sys.executable
 
     # Running as the standalone pyapp .exe: the executable IS the app launcher.
-    if os.environ.get("PYAPP") or getattr(sys, "frozen", False) or exe.lower().endswith("voxzero.exe"):
+    if os.environ.get("PYAPP") or getattr(sys, "frozen", False) or exe.lower().endswith("mindwire.exe"):
         return [exe]
 
     # Installed with install.cmd: the same start as a double click on start.cmd,

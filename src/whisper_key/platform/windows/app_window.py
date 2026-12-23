@@ -27,7 +27,7 @@ _OPTIONS = ['--window-size=1080,760', '--no-first-run', '--no-default-browser-ch
 
 
 def open_window(address: str):
-    profile = Path(os.environ.get('LOCALAPPDATA') or Path.home()) / 'VoxZero' / 'window'
+    profile = Path(os.environ.get('LOCALAPPDATA') or Path.home()) / 'Mindwire' / 'window'
     for browser in map(os.path.expandvars, _BROWSERS):
         if os.path.isfile(browser):
             subprocess.Popen([browser, f'--app={address}', f'--user-data-dir={profile}', *_OPTIONS],

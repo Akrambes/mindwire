@@ -29,8 +29,8 @@ class VersionMetadataTests(unittest.TestCase):
         import tomllib
         with open(ROOT / "pyproject.toml", "rb") as f:
             data = tomllib.load(f)
-        self.assertEqual(data["project"]["name"], "voxzero")
-        self.assertIn("voxzero", data["project"]["scripts"])
+        self.assertEqual(data["project"]["name"], "mindwire")
+        self.assertIn("mindwire", data["project"]["scripts"])
 
     def test_no_orphan_update_checker(self):
         self.assertFalse((ROOT / "src" / "whisper_key" / "update_checker.py").exists())
@@ -345,6 +345,28 @@ class TransformsShapeTests(unittest.TestCase):
         names = [t.get('name') for t in tm.list_transforms()]
         self.assertIn('polish', names)
         self.assertIn('prompt-engineer', names)
+
+
+class SwitchedAppTests(unittest.TestCase):
+    # The user talks in one app and moves to a private one while the text is cleaned.
+    def test_the_app_in_front_at_delivery_decides(self):
+        import threading
+        import unittest.mock as mock
+        try:
+            from whisper_key import state_manager
+        except ImportError as missing:
+            self.skipTest(f"needs the full install: {missing}")
+        app = mock.MagicMock(_state_lock=threading.Lock(), _command_mode=False, _rephrase_mode=False,
+                             _streaming_delivery_active=False, _pending_model_change=None,
+                             _pending_device_change=None)
+        app.audio_recorder.get_audio_duration.return_value = 2.0
+        app.whisper_engine.transcribe_audio.return_value = 'my secret'
+        app.app_rules.match_for_foreground.side_effect = [None, {'match': ['vault.exe'], 'suppress': True}]
+        with mock.patch.object(state_manager, 'postprocess', return_value='My secret.'):
+            state_manager.StateManager._transcription_pipeline(app, b'audio')
+        app.clipboard_manager.copy_text.assert_called_once_with('My secret.')
+        app.clipboard_manager.deliver_transcription.assert_not_called()
+        app._remember.assert_not_called()
 
 
 class StreakComputationTests(unittest.TestCase):
@@ -841,7 +863,7 @@ class AutostartTests(unittest.TestCase):
                 self.assertTrue(autostart._mac_is_enabled())
                 content = p.read_text(encoding='utf-8')
                 self.assertIn('RunAtLoad', content)
-                self.assertIn('io.github.akrambes.voxzero', content)
+                self.assertIn('io.github.akrambes.mindwire', content)
                 autostart._mac_disable()
                 self.assertFalse(autostart._mac_is_enabled())
 

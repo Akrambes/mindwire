@@ -18,7 +18,7 @@ from .server import KEY_HEADER, ControlCenterServer
 
 logger = logging.getLogger(__name__)
 
-TITLE = 'VoxZero'
+TITLE = 'Mindwire'
 # The page asks for news every second or two. Browsers slow that down to once a
 # minute for a window that is minimised.
 SILENT_SECONDS = 90
@@ -78,7 +78,7 @@ def open_from_command_line(page: str) -> int:
     center = ControlCenter(ConfigManager())
     center.server.start()
     center.open(page)
-    print("VoxZero is not running, so this window works on its own. Changes count from the next start.")
+    print("Mindwire is not running, so this window works on its own. Changes count from the next start.")
     print("Close the window, or press Ctrl+C here, to stop.")
     try:
         seen = False

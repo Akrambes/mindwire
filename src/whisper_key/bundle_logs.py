@@ -62,7 +62,7 @@ def bundle_logs(output_path: str = None) -> int:
 
     if not output_path:
         stamp = datetime.datetime.now().strftime('%Y%m%d-%H%M%S')
-        output_path = str(Path.cwd() / f"voxzero-bundle-{stamp}.zip")
+        output_path = str(Path.cwd() / f"mindwire-bundle-{stamp}.zip")
 
     output = Path(output_path)
     output.parent.mkdir(parents=True, exist_ok=True)
@@ -126,7 +126,7 @@ def bundle_logs(output_path: str = None) -> int:
 # or a future you) exactly what's inside and how it was redacted.
 def _build_about() -> str:
     return (
-        f"VoxZero diagnostic bundle\n"
+        f"Mindwire diagnostic bundle\n"
         f"Generated: {datetime.datetime.now().isoformat()}\n"
         f"Version: {get_version()}\n"
         f"Python: {sys.version}\n"

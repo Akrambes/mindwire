@@ -89,11 +89,11 @@ class OverlayWindow:
         _user32.SetThreadDpiAwarenessContext(_PER_MONITOR_V2)
         instance = _kernel32.GetModuleHandleW(None)
         self._procedure = _WNDPROC(lambda *args: _user32.DefWindowProcW(*args))
-        name = f'VoxZeroStatus{id(self)}'
+        name = f'MindwireStatus{id(self)}'
         window_class = _WNDCLASS(lpfnWndProc=self._procedure, hInstance=instance, lpszClassName=name)
         if not _user32.RegisterClassW(ctypes.byref(window_class)):
             raise ctypes.WinError(ctypes.get_last_error())
-        self._window = _user32.CreateWindowExW(_EX_STYLE, name, 'VoxZero status', _WS_POPUP,
+        self._window = _user32.CreateWindowExW(_EX_STYLE, name, 'Mindwire status', _WS_POPUP,
                                                0, 0, 1, 1, None, None, instance, None)
         if not self._window:
             raise ctypes.WinError(ctypes.get_last_error())

@@ -10,14 +10,14 @@ from ruamel.yaml import YAML
 from .utils import resolve_asset_path, beautify_hotkey, get_user_app_data_path, get_version
 from .platform import IS_MACOS
 
-REPO_URL = "https://github.com/Akrambes/voxzero"
+REPO_URL = "https://github.com/Akrambes/mindwire"
 
 
 def _build_settings_header():
     version = get_version()
     ref = "master" if version.endswith("-dev") else f"v{version}"
     return (
-        f"# VoxZero {version} - User Settings\n"
+        f"# Mindwire {version} - User Settings\n"
         "#\n"
         f"# Available settings: {REPO_URL}/tree/{ref}?tab=readme-ov-file#%EF%B8%8F-configuration\n"
         f"# Defaults reference: {REPO_URL}/blob/{ref}/src/whisper_key/config.defaults.yaml\n"

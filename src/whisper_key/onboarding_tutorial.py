@@ -50,7 +50,7 @@ def show_console_welcome(hotkeys: Optional[dict] = None,
     pause = hk.get('pause', 'Ctrl+Alt+Win')
     print()
     print(f"{CYAN}{BOLD}╔══════════════════════════════════════════════════════════════╗{RESET}")
-    print(f"{CYAN}{BOLD}║                     Welcome to VoxZero!                      ║{RESET}")
+    print(f"{CYAN}{BOLD}║                     Welcome to Mindwire!                     ║{RESET}")
     print(f"{CYAN}{BOLD}╚══════════════════════════════════════════════════════════════╝{RESET}")
     print()
     print(f"  {BOLD}First time using this?{RESET} Here's everything you need.\n")
@@ -62,7 +62,7 @@ def show_console_welcome(hotkeys: Optional[dict] = None,
         print(f"  {GREEN}▸{RESET} {BOLD}Press {cmd}{RESET} → voice command mode")
     print(f"  {GREEN}▸{RESET} {BOLD}Press {cancel}{RESET} → cancel current recording")
     if pause:
-        print(f"  {GREEN}▸{RESET} {BOLD}Press {pause}{RESET} → pause all VoxZero hotkeys\n")
+        print(f"  {GREEN}▸{RESET} {BOLD}Press {pause}{RESET} → pause all Mindwire hotkeys\n")
     print(f"  {DIM}{BOLD}Tips{RESET}{DIM}:{RESET}")
     print(f"  {DIM}• Say \"comma\", \"period\", \"new paragraph\" mid-sentence{RESET}")
     print(f"  {DIM}• Click the tray icon for history, words, looks and settings{RESET}")

@@ -1,7 +1,7 @@
 # overlay_window.py
 # Tkinter version of the status window, with the same methods as the Windows one.
 # Tk cannot do soft transparency everywhere, so the picture sits on a dark plate.
-# Untested: nobody has tried VoxZero on a Mac yet.
+# Untested: nobody has tried Mindwire on a Mac yet.
 
 
 class OverlayWindow:

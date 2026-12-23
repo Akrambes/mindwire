@@ -24,7 +24,7 @@ This creates a zip with redacted logs, `--doctor` output, and recent crashes. At
 | Hotkey does nothing | Another app holds the same combination | **Settings > Shortcuts**: click it and press other keys |
 | Text appears as ALL CAPS | Caps Lock was on when hotkey pressed | Push-to-talk releases reset modifiers — try toggling Caps Lock off |
 | "Mic captured pure silence" in `--selftest` | OS denied mic permission to your shell/terminal | Windows: Settings → Privacy & Security → Microphone. macOS: System Settings → Privacy & Security → Microphone |
-| Tray icon missing | Windows hides tray icons by default | Click the `^` in the taskbar, drag the VoxZero icon out |
+| Tray icon missing | Windows hides tray icons by default | Click the `^` in the taskbar, drag the Mindwire icon out |
 | "Could not register hotkeys" | Another instance is already running, or another app owns the combo | `.\start.cmd --quit` then relaunch. Or change the hotkey |
 | GPU not used despite `device: cuda` | CTranslate2 CUDA runtime not installed | Run `install.cmd` again |
 | Transcription accuracy is poor | Tiny model + noisy environment | Pick a bigger model in **Settings**. For noise, run `scripts\python.cmd -m pip install noisereduce` and set `audio.noise_suppression.enabled: true` in the settings file |
@@ -39,4 +39,4 @@ This creates a zip with redacted logs, `--doctor` output, and recent crashes. At
 1. **Reset the settings:** **Settings > Reset settings**. Your names, replacements, rewrites and history stay.
 2. **Reinstall:** delete the `runtime` folder and run `install.cmd` again.
 3. **Wipe everything:** delete the entire `%APPDATA%\whisperkey` directory — this resets settings, dictionary, stats, transcript history.
-4. **Ask for help:** run `.\start.cmd --bundle-logs` and describe the problem in a [new issue](https://github.com/Akrambes/voxzero/issues). Look through the zip before you attach it.
+4. **Ask for help:** run `.\start.cmd --bundle-logs` and describe the problem in a [new issue](https://github.com/Akrambes/mindwire/issues). Look through the zip before you attach it.

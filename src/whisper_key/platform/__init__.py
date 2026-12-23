@@ -1,6 +1,6 @@
 import platform as _platform
 
-# Resolve the platform once at import time. VoxZero officially supports
+# Resolve the platform once at import time. Mindwire officially supports
 # Windows and macOS; Linux is "best-effort import only" so smoke tests and the
 # release toolchain on Linux CI can load most modules without exploding.
 _system = _platform.system()

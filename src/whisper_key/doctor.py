@@ -1,5 +1,5 @@
 # doctor.py
-# `voxzero --doctor` health check. Walks runtime, dependencies, config,
+# `mindwire --doctor` health check. Walks runtime, dependencies, config,
 # audio devices, Whisper model cache, hotkeys, post-process/Ollama, transforms,
 # and recent log errors, printing a per-section report. Exit 0 = clean, 1 = issues.
 
@@ -61,7 +61,7 @@ class Check:
 
 
 def run_doctor() -> int:
-    print(f"\n{BOLD}VoxZero — Doctor{RESET}\n{'=' * 24}\n")
+    print(f"\n{BOLD}Mindwire — Doctor{RESET}\n{'=' * 24}\n")
 
     failures = 0
     failures += _section_runtime()
@@ -96,9 +96,9 @@ def _section_runtime() -> int:
 
     try:
         from .utils import get_version
-        Check("VoxZero version").ok(get_version()).print()
+        Check("Mindwire version").ok(get_version()).print()
     except Exception as e:
-        Check("VoxZero version").fail(str(e)).print()
+        Check("Mindwire version").fail(str(e)).print()
         failures += 1
 
     print()
@@ -234,7 +234,7 @@ def _section_model() -> int:
                 import pywhispercpp  # noqa
                 Check("pywhispercpp installed").ok(getattr(pywhispercpp, '__version__', '?')).print()
             except ImportError:
-                Check("pywhispercpp installed").fail("missing — run: pip install 'voxzero[whispercpp]'").print()
+                Check("pywhispercpp installed").fail("missing — run: pip install 'mindwire[whispercpp]'").print()
                 failures += 1
         streaming_cfg = cfg.get_streaming_config()
         registry = ModelRegistry(

@@ -549,9 +549,8 @@ class StateManager:
                 self._handle_rephrase(rephrase_selection, transcribed_text)
                 return
 
-            # Match the foreground app once, before post-processing, so a rule can
-            # override formatting (e.g. code editors: verbatim, no auto-caps/periods)
-            # in addition to the delivery behaviour handled further down.
+            # A rule can change the formatting (e.g. code editors: verbatim, no
+            # auto-caps/periods), so it is needed before post-processing.
             rule = self.app_rules.match_for_foreground()
             postprocess_cfg = self.config_manager.get_postprocess_config()
             fmt_overrides = app_rules_formatting_overrides(rule)
@@ -561,6 +560,9 @@ class StateManager:
             spoken_text = transcribed_text
             transcribed_text = postprocess(spoken_text, postprocess_cfg)
 
+            # Cleaning can take seconds. If the user moved to another app meanwhile, that
+            # app's rule decides: nothing typed in a terminal, nothing kept from a private one.
+            rule = self.app_rules.match_for_foreground()
             if rule and rule.get('suppress'):
                 self.logger.info(f"Delivery suppressed by app rule: {rule.get('match')}")
                 self.clipboard_manager.copy_text(transcribed_text)
@@ -714,7 +716,7 @@ class StateManager:
             print(f"❌ Test failed: {e}")
     
     def shutdown(self):        
-        print("VoxZero is shutting down... goodbye!")
+        print("Mindwire is shutting down... goodbye!")
 
         if self.audio_recorder.get_recording_status():
             self.audio_recorder.stop_recording()

@@ -1,6 +1,6 @@
 # Security
 
-Please do not open a public issue for a security problem. Report it privately through [GitHub's security form](https://github.com/Akrambes/voxzero/security/advisories/new).
+Please do not open a public issue for a security problem. Report it privately through [GitHub's security form](https://github.com/Akrambes/mindwire/security/advisories/new).
 
 Reports that matter most here:
 

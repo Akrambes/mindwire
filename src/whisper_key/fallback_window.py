@@ -58,7 +58,7 @@ class FallbackWindow:
             import pyperclip
 
             root = tk.Tk()
-            root.title("VoxZero")
+            root.title("Mindwire")
             root.configure(bg=INK)
             try:
                 root.attributes('-topmost', True)

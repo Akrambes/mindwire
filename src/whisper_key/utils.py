@@ -86,7 +86,7 @@ def restart_or_exit(message_restart, message_exit):
 def get_version():
     if is_installed_package():
         import importlib.metadata
-        return importlib.metadata.version("voxzero")
+        return importlib.metadata.version("mindwire")
 
     pyproject_path = Path(__file__).parent.parent.parent / "pyproject.toml"
     with open(pyproject_path, 'rb') as f:

@@ -80,7 +80,7 @@ def show_dictionary() -> int:
     if not words:
         print("Dictionary is empty. Add words with: start.cmd --add-word NAME")
         return 0
-    print(f"\nVoxZero — Dictionary ({len(words)} word{'s' if len(words) != 1 else ''})\n")
+    print(f"\nMindwire — Dictionary ({len(words)} word{'s' if len(words) != 1 else ''})\n")
     for w in sorted(words, key=str.lower):
         print(f"  • {w}")
     print()

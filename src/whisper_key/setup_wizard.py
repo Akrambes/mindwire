@@ -24,7 +24,7 @@ DEFAULT_MODELS = [
 
 
 def run_wizard() -> int:
-    print(f"\n{BOLD}{CYAN}VoxZero — Setup Wizard{RESET}")
+    print(f"\n{BOLD}{CYAN}Mindwire — Setup Wizard{RESET}")
     print(f"{DIM}Press Ctrl+C any time to abort. Nothing is saved until the final step.{RESET}\n")
 
     overrides = {}
@@ -48,7 +48,7 @@ def run_wizard() -> int:
         return 0
 
     _merge_into_user_settings(overrides)
-    print(f"\n{GREEN}✓ Settings written.{RESET}  Restart voxzero to pick them up.\n")
+    print(f"\n{GREEN}✓ Settings written.{RESET}  Restart mindwire to pick them up.\n")
     return 0
 
 
