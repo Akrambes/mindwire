@@ -8,8 +8,8 @@ on:
 
 jobs:
   smoke:
-    # Windows is the primary platform. macOS runs in test-mac.yml: GitHub often has no
-    # free Mac, and a test that never started should not mark the whole project as failing.
+    # Windows is the primary platform. There is no Mac here: GitHub often has none free,
+    # and a test that never started would mark the whole project as failing.
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
