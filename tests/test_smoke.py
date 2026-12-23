@@ -350,7 +350,10 @@ class TransformsShapeTests(unittest.TestCase):
 class CopyTests(unittest.TestCase):
     def _copy(self, clipboard_contents):
         import unittest.mock as mock
-        from whisper_key import clipboard_manager
+        try:
+            from whisper_key import clipboard_manager
+        except ImportError as missing:
+            self.skipTest(f"needs Windows or macOS: {missing}")
         manager = mock.MagicMock(spec=clipboard_manager.ClipboardManager, logger=mock.MagicMock())
         with mock.patch.object(clipboard_manager, 'pyperclip') as clipboard, \
                 mock.patch.object(clipboard_manager.time, 'sleep'):
