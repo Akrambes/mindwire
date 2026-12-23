@@ -8,13 +8,13 @@ on:
 
 jobs:
   smoke:
-    # Windows is the primary platform; macOS is supported. Run the smoke suite
-    # on all three systems so platform-specific import/path regressions surface in CI.
+    # Windows is the primary platform. macOS runs in test-mac.yml: GitHub often has no
+    # free Mac, and a test that never started should not mark the whole project as failing.
     runs-on: ${{ matrix.os }}
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest, windows-latest]
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
