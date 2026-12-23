@@ -103,7 +103,7 @@ Unlike dictation, rewriting gives the LLM a free hand, so read the result before
 
 ## Make it yours
 
-A small display shows what is happening while you talk: listening, thinking, and how many words were typed and cut.
+A small display shows what is happening while you talk: listening, thinking, how many words were typed and cut, or that the text is copied and ready to paste.
 
 ![The status display in its three styles and in different colours](docs/status-display.png)
 

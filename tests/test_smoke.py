@@ -347,9 +347,31 @@ class TransformsShapeTests(unittest.TestCase):
         self.assertIn('prompt-engineer', names)
 
 
-class SwitchedAppTests(unittest.TestCase):
-    # The user talks in one app and moves to a private one while the text is cleaned.
-    def test_the_app_in_front_at_delivery_decides(self):
+class CopyTests(unittest.TestCase):
+    def _copy(self, clipboard_contents):
+        import unittest.mock as mock
+        from whisper_key import clipboard_manager
+        manager = mock.MagicMock(spec=clipboard_manager.ClipboardManager, logger=mock.MagicMock())
+        with mock.patch.object(clipboard_manager, 'pyperclip') as clipboard, \
+                mock.patch.object(clipboard_manager.time, 'sleep'):
+            clipboard.paste.side_effect = clipboard_contents
+            return clipboard_manager.ClipboardManager.copy_text(manager, 'a\nb'), clipboard.copy.call_count
+
+    def test_copies_once_when_the_text_is_there(self):
+        self.assertEqual(self._copy(['a\r\nb']), (True, 1))
+
+    def test_tries_again_when_another_program_took_the_clipboard(self):
+        self.assertEqual(self._copy(['something else', 'a\nb']), (True, 2))
+        self.assertEqual(self._copy([OSError('busy'), 'a\nb']), (True, 2))
+
+    def test_says_so_when_it_never_arrives(self):
+        self.assertEqual(self._copy(['something else', 'something else']), (False, 2))
+
+
+class DeliveryTests(unittest.TestCase):
+    # Runs one dictation of "my secret". rules: what the app rules say when the text
+    # is cleaned and again when it is delivered.
+    def _dictate(self, rules, delivered=True):
         import threading
         import unittest.mock as mock
         try:
@@ -361,12 +383,41 @@ class SwitchedAppTests(unittest.TestCase):
                              _pending_device_change=None)
         app.audio_recorder.get_audio_duration.return_value = 2.0
         app.whisper_engine.transcribe_audio.return_value = 'my secret'
-        app.app_rules.match_for_foreground.side_effect = [None, {'match': ['vault.exe'], 'suppress': True}]
-        with mock.patch.object(state_manager, 'postprocess', return_value='My secret.'):
+        app.app_rules.match_for_foreground.side_effect = rules
+        app.clipboard_manager.auto_paste = True
+        app.clipboard_manager.update_auto_paste.side_effect = \
+            lambda enabled: setattr(app.clipboard_manager, 'auto_paste', enabled)
+        app.clipboard_manager.deliver_transcription.return_value = delivered
+        with mock.patch.object(state_manager, 'postprocess', return_value='My secret.'), \
+                mock.patch.object(state_manager, 'record_transcription'), \
+                mock.patch.object(state_manager, 'audit_record'), \
+                mock.patch.object(state_manager.foreground, 'get_foreground_app', return_value={'exe': 'some.exe'}):
             state_manager.StateManager._transcription_pipeline(app, b'audio')
+        return app
+
+    # The user talks in one app and moves to a private one while the text is cleaned.
+    def test_the_app_in_front_at_delivery_decides(self):
+        app = self._dictate([None, {'match': ['vault.exe'], 'suppress': True}])
         app.clipboard_manager.copy_text.assert_called_once_with('My secret.')
         app.clipboard_manager.deliver_transcription.assert_not_called()
         app._remember.assert_not_called()
+
+    def test_display_tells_typed_from_copied(self):
+        typed = self._dictate([None, None]).level_overlay
+        typed.flash_success.assert_called_once_with(words=2, cut=0)
+        typed.flash_copied.assert_not_called()
+
+        terminal = {'match': ['terminal.exe'], 'auto_paste': False}
+        app = self._dictate([terminal, terminal])
+        app.level_overlay.flash_copied.assert_called_once_with(cut=0)
+        app.level_overlay.flash_success.assert_not_called()
+        self.assertTrue(app.clipboard_manager.auto_paste)
+
+    def test_text_is_kept_when_delivery_fails(self):
+        app = self._dictate([None, None], delivered=False)
+        app._remember.assert_called_once_with('My secret.', 'my secret', 'some.exe', 2.0)
+        app.recent_transcriptions.appendleft.assert_called_once_with('My secret.')
+        app.level_overlay.flash_failure.assert_called_once()
 
 
 class StreakComputationTests(unittest.TestCase):

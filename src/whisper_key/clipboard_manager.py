@@ -12,6 +12,8 @@ import pyperclip
 from .platform import keyboard
 from .utils import parse_hotkey
 
+COPY_RETRY_DELAY_S = 0.1
+
 class ClipboardManager:
     def __init__(self, auto_paste, delivery_method, paste_hotkey,
                  paste_pre_paste_delay, paste_preserve_clipboard,
@@ -54,18 +56,24 @@ class ClipboardManager:
         else:
             print(f"   ✗ Auto-paste is DISABLED - paste manually with {hotkey_display}")
 
+    # In a terminal the user pastes without seeing the text first, and another program
+    # can take the clipboard at the same moment. So look whether the text is really
+    # there, and try once more if it is not. Line ends may differ between systems.
     def copy_text(self, text: str) -> bool:
         if not text:
             return False
 
-        try:
-            self.logger.info(f"Copying text to clipboard ({len(text)} chars)")
-            pyperclip.copy(text)
-            return True
-
-        except Exception as e:
-            self.logger.error(f"Failed to copy text to clipboard: {e}")
-            return False
+        for _ in range(2):
+            try:
+                pyperclip.copy(text)
+                if pyperclip.paste().split() == text.split():
+                    self.logger.info(f"Copied text to clipboard ({len(text)} chars)")
+                    return True
+                self.logger.warning("The clipboard holds something else right after copying")
+            except Exception as e:
+                self.logger.error(f"Failed to copy text to clipboard: {e}")
+            time.sleep(COPY_RETRY_DELAY_S)
+        return False
 
     def get_clipboard_content(self) -> Optional[str]:
         try:

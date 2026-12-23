@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.17.1, 2026-12-23
+
+- In apps where the text is only copied, such as terminals and code editors, the
+  status display now says "Copied, ready to paste". It looked the same as typed text.
+- After copying, Mindwire checks that the text is really on the clipboard and tries
+  once more if another program took it.
+- Fixed: a dictation that could not be typed or copied was lost. It is now kept in
+  the history and under Recent in the tray menu.
+
 ## 0.17.0, 2026-12-23
 
 - **New name: Mindwire.** It was called VoxZero until 0.16.0. Settings, words and

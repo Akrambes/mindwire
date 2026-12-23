@@ -61,6 +61,10 @@ class LevelOverlay:
         label = f"{words} word{'' if words == 1 else 's'}" if words else 'Done'
         self._show('done', label, f'{cut} cut' if cut else '', DONE_WITH_CUT_SECONDS if cut else DONE_SECONDS)
 
+    # Nothing was typed, so the user has to do something: stays longer than "12 words".
+    def flash_copied(self, cut: int = 0):
+        self._show('done', 'Copied, ready to paste', f'{cut} cut' if cut else '', MESSAGE_SECONDS)
+
     def flash_message(self, text: str):
         self._show('done', text, '', DONE_SECONDS)
 

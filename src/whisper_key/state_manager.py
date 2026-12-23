@@ -571,7 +571,7 @@ class StateManager:
                 self.system_tray.refresh_menu()
                 self.system_tray.notify("Delivery suppressed for this app — text on clipboard.")
                 if self.level_overlay:
-                    self.level_overlay.flash_success()
+                    self.level_overlay.flash_copied()
                 return
 
             if not self._foreground_is_textable():
@@ -604,6 +604,7 @@ class StateManager:
                 previous_auto_paste = self.clipboard_manager.auto_paste
                 self.clipboard_manager.update_auto_paste(effective_auto_paste)
 
+            typed = self.clipboard_manager.auto_paste
             try:
                 success = self.clipboard_manager.deliver_transcription(
                     transcribed_text, effective_auto_enter
@@ -612,26 +613,31 @@ class StateManager:
                 if previous_auto_paste is not None:
                     self.clipboard_manager.update_auto_paste(previous_auto_paste)
 
+            # Kept even when delivery failed: that is when the user needs it most.
+            fg = foreground.get_foreground_app() or {}
+            self.last_transcription = transcribed_text
+            self.recent_transcriptions.appendleft(transcribed_text)
+            self.system_tray.refresh_menu()
+            self._remember(transcribed_text, spoken_text, fg.get('exe', ''), duration)
+
             if success:
-                self.last_transcription = transcribed_text
-                self.recent_transcriptions.appendleft(transcribed_text)
-                self.system_tray.refresh_menu()
                 self.audio_feedback.play_transcription_complete_sound()
                 if self.level_overlay:
-                    self.level_overlay.flash_success(words=len(transcribed_text.split()),
-                                                     cut=count_cut_words(spoken_text, transcribed_text))
-                fg = foreground.get_foreground_app() or {}
+                    cut = count_cut_words(spoken_text, transcribed_text)
+                    if typed:
+                        self.level_overlay.flash_success(words=len(transcribed_text.split()), cut=cut)
+                    else:
+                        self.level_overlay.flash_copied(cut=cut)
                 record_transcription(
                     char_count=len(transcribed_text),
                     duration_seconds=duration,
                     app=fg.get('exe', ''),
                 )
-                self._remember(transcribed_text, spoken_text, fg.get('exe', ''), duration)
                 audit_enabled = (self.config_manager.config.get('audit') or {}).get('enabled', False)
                 audit_record('delivered', transcribed_text, fg.get('exe', ''), audit_enabled)
                 self._maybe_restart_continuous()
             elif self.level_overlay:
-                self.level_overlay.flash_failure()
+                self.level_overlay.flash_failure("Not delivered, kept in Recent")
             
         except Exception as e:
             self.logger.error(f"Error in processing workflow: {e}")
