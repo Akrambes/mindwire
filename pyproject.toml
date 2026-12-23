@@ -1,0 +1,84 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "voxzero"
+version = "0.16.0"
+description = "Private voice AI for Windows: Whisper and a local LLM turn messy speech into clean text. Zero cloud, zero subscription. Based on Whisper Local."
+readme = "README.md"
+license = "MIT"
+authors = [{name = "Akrambes"}]
+keywords = [
+    "dictation", "speech-to-text", "whisper", "voice-typing",
+    "transcription", "ai-dictation", "local-ai", "offline",
+    "push-to-talk", "voice-recognition", "accessibility",
+    "faster-whisper", "privacy", "self-hosted", "wispr-flow",
+    "ollama", "voice-commands", "windows", "macos"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Environment :: Console",
+    "Environment :: Win32 (MS Windows)",
+    "Environment :: MacOS X",
+    "Intended Audience :: End Users/Desktop",
+    "Intended Audience :: Developers",
+    "Operating System :: Microsoft :: Windows",
+    "Operating System :: MacOS",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Office/Business",
+    "Topic :: Utilities",
+]
+requires-python = ">=3.11"
+dependencies = [
+    # Cross-platform
+    "faster-whisper>=1.2.1",
+    # Newer PyAV builds are blocked by Smart App Control on some Windows 11 PCs.
+    "av>=11,<14",
+    "ctranslate2==4.7.1",
+    "numpy>=1.24.0",
+    "soxr>=0.3.0",
+    "sherpa-onnx>=1.11.3",
+    "sounddevice>=0.4.6",
+    "pyperclip>=1.8.2",
+    "ruamel.yaml>=0.18.14",
+    "pystray>=0.19.5",
+    "Pillow>=10.0.0",
+    "hf-xet>=1.1.5",
+    "playsound3>=2.0",
+    "ten-vad>=1.0.6",
+
+    # Windows-only
+    "global-hotkeys>=0.1.7; sys_platform=='win32'",
+    "pywin32>=306; sys_platform=='win32'",
+
+    # macOS-only
+    "pyobjc-framework-Quartz; sys_platform=='darwin'",
+    "pyobjc-framework-ApplicationServices; sys_platform=='darwin'",
+]
+
+[project.optional-dependencies]
+# Opt-in whisper.cpp backend (set `whisper.backend: whisper_cpp` in user_settings.yaml)
+# Models auto-download from huggingface.co/ggerganov/whisper.cpp on first use.
+whispercpp = ["pywhispercpp>=1.2"]
+
+# Spectral noise suppression via noisereduce (set `audio.noise_suppression.enabled: true`)
+noise = ["noisereduce>=3.0.0"]
+
+[project.scripts]
+voxzero = "whisper_key.main:main"
+
+[project.urls]
+Homepage = "https://github.com/Akrambes/voxzero"
+Issues = "https://github.com/Akrambes/voxzero/issues"
+"Based on" = "https://github.com/drajb/whisper-local"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+"whisper_key" = ["assets/**/*", "platform/*/assets/*", "control_center/web/*", "config.defaults.yaml", "commands.defaults.yaml", "profiles.defaults.yaml", "app_rules.defaults.yaml", "transforms.defaults.yaml"]

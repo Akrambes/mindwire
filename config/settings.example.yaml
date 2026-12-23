@@ -1,0 +1,46 @@
+# VoxZero: starting settings.
+# install.cmd copies this file to %APPDATA%\whisperkey\user_settings.yaml.
+# Change your copy there, then restart the app (tray icon > Restart).
+# Every available option: src/whisper_key/config.defaults.yaml
+
+whisper:
+  model: large-v3-turbo   # small.en is a good choice without a graphics card
+  device: cuda            # cuda = NVIDIA graphics card, cpu = processor only
+  language: en
+  # Names and terms the speech model should know how to spell.
+  # hotwords:
+  #   - Kubernetes
+  #   - Siobhan
+
+hotkey:
+  recording_hotkey: ctrl+capslock   # press to start, press again to stop
+  recording_mode: toggle            # push_to_talk = hold the keys while speaking
+  stop_key: f24                     # unused key, so a plain Ctrl does not stop you
+
+clipboard:
+  # type  = write the text key by key
+  # paste = put it on the clipboard and press Ctrl+V
+  delivery_method: type
+
+postprocess:
+  strip_filler_words: true    # um, uh, erm, hmm
+  collapse_repeats: true      # "we have we have a call" > "we have a call"
+  capitalize_first: true
+  ensure_punctuation: true
+
+  # Fix words that keep coming out wrong. "extend" keeps the built-in spoken
+  # punctuation ("comma", "new line") working next to your own list.
+  inline_formatting_extend: true
+  # inline_formatting_replacements:
+  #   - phrase: Shivon
+  #     replacement: Siobhan
+
+  ollama:
+    enabled: true  # self-corrections: "Monday, sorry, Tuesday" > "Tuesday"
+    endpoint: http://127.0.0.1:11434
+    model: llama3.2:3b
+    timeout: 8
+    keep_alive: 30m
+
+onboarding:
+  gpu: complete

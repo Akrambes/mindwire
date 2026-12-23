@@ -1,0 +1,32 @@
+name: Problem
+description: Something does not work as it should
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened, and what did you expect?
+      description: If a word came out wrong, write what you said and what you got.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can someone else see it?
+      placeholder: |
+        1. Open Notepad
+        2. Press Ctrl+CapsLock and say "hello world"
+        3. ...
+  - type: input
+    id: system
+    attributes:
+      label: Your computer
+      placeholder: "Windows 11, NVIDIA RTX 4050"
+    validations:
+      required: true
+  - type: textarea
+    id: doctor
+    attributes:
+      label: Output of ".\start.cmd --doctor"
+      description: Remove anything personal first.
+      render: text
